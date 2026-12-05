@@ -10,6 +10,6 @@ int main()
     FillArray(array, sizeArray);
     PrintArray(array, sizeArray);
 
-    InterchangeSort(array, sizeArray);
+    MergeSort(array, sizeArray);
     PrintArray(array, sizeArray);
 }

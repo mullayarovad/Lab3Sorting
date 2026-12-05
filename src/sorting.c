@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "sorting.h"
 
 void SimpleSort(int array[], int sizeArray)
@@ -50,5 +49,86 @@ void InsertionSort(int array[], int sizeArray)
             array[k] = array[k - 1];                //копируем предыдущий элемент на место текущего
         }
         array[j] = temp;                        //вставляем число на найденное место
+    }
+}
+
+void SelectionSort(int array[], int sizeArray)
+{
+    for (int last = sizeArray - 1; last > 0; last--)    //двигаемся от конца массива к началу
+    {
+        int max = 0;                            //считаем первый элемент максимальным
+        for (int i = 1; i <= last; i++)         //ищем максимальный элемент
+        {
+            if (array[i] > array[max])              //если нашли число больше максимального
+            {
+                max = i;                    //запоминаем его номер
+            }
+        }
+        int temp = array[last];                     //сохраняем последний элемент
+        array[last] = array[max];                   //ставим максимум в конец
+        array[max] = temp;                      //переносим сохр число на место максимума
+    }
+}
+
+void MergeSort(int array[], const int sizeArray)
+{
+    int surrogateArray[sizeArray];
+
+    for (int i = 0; i < sizeArray; ++i)
+    {
+        surrogateArray[i] = array[i];
+    }
+
+    int size = 1;                               //сначала каждая серия - один элемент
+    while (size < sizeArray)                        //пока серия короче всего массива
+    {
+        int left = 0;                           //первая серия начинается с начала массива
+        while (left < sizeArray - size)             //пока есть пара серий для слияния
+        {
+            int middle = left + size - 1;       //конец первой серии
+            int right = left + 2 * size - 1;    //конец второй серии
+            if (right > sizeArray - 1)              //если вышли за конец массива
+            {
+                right = sizeArray - 1;              //то вторая серия кончается на последнем элементе
+            }
+
+            int i = left;                       //начало первой серии
+            int j = middle + 1;                 //начало второй серии
+            int k = left;                       //место в массиве aux
+
+            while (i <= middle && j <= right)   //пока обе серии не закончились
+            {
+                if (array[i] <= array[j])           //если в первой серии меньше или равно
+                {
+                    surrogateArray[k] = array[i];          //переписываем число из первой серии
+                    i++;                    //следующий элемент первой серии
+                }
+                else                        //иначе меньше во второй серии
+                {
+                    surrogateArray[k] = array[j];          //переписываем число из второй серии
+                    j++;                    //следующий элемент второй серии
+                }
+                k++;                        //следующее место в aux
+            }
+            while (i <= middle)             //дописываем остаток первой серии
+            {
+                surrogateArray[k] = array[i];
+                i++;
+                k++;
+            }
+            while (j <= right)              //дописываем остаток второй серии
+            {
+                surrogateArray[k] = array[j];
+                j++;
+                k++;
+            }
+            for (k = left; k <= right; k++) //копируем слитую серию обратно в e
+            {
+                array[k] = surrogateArray[k];
+            }
+
+            left = left + 2 * size;         //переходим к следующей паре серий
+        }
+        size = size * 2;                    //серии становятся вдвое длиннее
     }
 }
