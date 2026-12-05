@@ -3,5 +3,6 @@
 
 void SimpleSort(int array[], int sizeArray);
 void InterchangeSort(int array[], int sizeArray);
+void InsertionSort(int array[], int sizeArray);
 
 #endif // SORTING_H

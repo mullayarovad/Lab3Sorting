@@ -34,3 +34,21 @@ void InterchangeSort(int array[], int sizeArray)
         }
     }
 }
+
+void InsertionSort(int array[], int sizeArray)
+{
+    for (int i = 1; i < sizeArray; i++)                 //начинаем со второго элемента
+    {
+        int temp = array[i];                        //запоминаем текущий элемент
+        int j = 0;                              //начинаем поиск с начала массива
+        while (j < i && array[j] <= temp)       //ищем место для текущего элемента
+        {
+            j++;                            //переходим к след элементу
+        }
+        for (int k = i; k > j; k--)             //сдвигаем элементы вправо
+        {
+            array[k] = array[k - 1];                //копируем предыдущий элемент на место текущего
+        }
+        array[j] = temp;                        //вставляем число на найденное место
+    }
+}
