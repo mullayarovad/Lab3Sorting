@@ -2,8 +2,8 @@ CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra
 
 TEST = src/main.c
-SOURCES = src/array.c
-HEADERS = include/array.h
+SOURCES = src/array.c src/sorting.c
+HEADERS = include/array.h include/sorting.h
 
 run: build/test
 	./build/test
