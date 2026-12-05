@@ -1,0 +1,18 @@
+CC = gcc
+CFLAGS = -std=c11 -Wall -Wextra
+
+TEST = src/main.c
+SOURCES = src/array.c
+HEADERS = include/array.h
+
+run: build/test
+	./build/test
+
+build/test: $(TEST) $(SOURCES) $(HEADERS)
+	mkdir -p build
+	$(CC) $(CFLAGS) -Iinclude $(TEST) $(SOURCES) -o build/test
+
+clean:
+	rm -rf build
+
+.PHONY: run clean
